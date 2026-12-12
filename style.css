@@ -1,6 +1,4 @@
-/* Fonts, self-hosted (SIL Open Font License, see /fonts/):
-   Fraunces for display type (name, page and issue titles),
-   Source Serif 4 for body text. */
+/* Source Serif 4, self-hosted (SIL Open Font License, see /fonts/) */
 @font-face {
   font-family: "Source Serif 4";
   font-style: normal;
@@ -15,22 +13,6 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/source-serif-4-latin-400-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/fraunces-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/fraunces-latin-400-italic.woff2") format("woff2");
 }
 
 /* tristanblackmore.com
@@ -48,9 +30,9 @@
   --radius: 0;
   --fade: 0.4s;
   --font: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: var(--font);
   /* Type grows gently with the window: 16px on laptops, ~19px on large monitors */
-  --size: clamp(1rem, 0.6rem + 0.5vw, 1.25rem);
+  --size: clamp(1.03rem, 0.58rem + 0.53vw, 1.31rem);
   --edge: clamp(16px, 1.6vw, 36px);   /* page margin */
   --gap: clamp(16px, 2.2vw, 48px);    /* column gap */
   color-scheme: light;
