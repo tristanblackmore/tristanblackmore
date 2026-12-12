@@ -92,6 +92,76 @@ a:focus-visible {
   text-decoration: none;
 }
 
+/* Home page: bio left, links right on wide screens; single column on phones */
+body.home {
+  max-width: 1080px;
+}
+
+.layout {
+  display: block;
+}
+
+.col-links {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px solid var(--color-rule);
+}
+
+@media (min-width: 860px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .col-links {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Links column starts level with the name, not the bio */
+  .col-links > section:first-child h2 {
+    margin-top: 0;
+  }
+}
+
+/* Humanize Zine issue list: date column, then title; descriptions sit under the title */
+ol.issues {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol.issues li {
+  margin: 0 0 0.6em;
+}
+
+ol.issues h2 {
+  display: grid;
+  grid-template-columns: 10.5em 1fr;
+  column-gap: 1em;
+  margin: 0;
+}
+
+ol.issues time {
+  color: var(--color-muted);
+}
+
+ol.issues .issue-desc {
+  margin: 0.2em 0 0 11.5em;
+}
+
+@media (max-width: 520px) {
+  ol.issues h2 {
+    grid-template-columns: 1fr;
+  }
+  ol.issues .issue-desc {
+    margin-left: 0;
+  }
+}
+
 /* Gallery */
 .gallery {
   margin: 0 0 2rem;
