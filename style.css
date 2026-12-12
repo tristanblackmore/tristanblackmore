@@ -229,6 +229,14 @@ ul.links li {
 
 /* ---------- Humanize Zine issue index ---------- */
 
+.zine-logo {
+  display: block;
+  width: clamp(120px, 9vw, 180px);
+  height: auto;
+  margin-top: 2.2em;
+}
+
+
 ol.issues {
   margin: 0;
   padding: 0;
