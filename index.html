@@ -3,37 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://res.cloudinary.com; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://res.cloudinary.com; script-src 'self'; style-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Tristan Blackmore</title>
-  <meta name="description" content="Tristan Blackmore — architectural designer based in London. Projects, research and contact.">
+  <title>Tristan Blackmore — Architectural Designer, Writer, Graphic Designer</title>
+  <meta name="description" content="Tristan Blackmore is a London-based architectural designer, writer and graphic designer. Writing in AArchitecture, Pidgin and Litmus; graphic work with The Architectural Review, the Venice Biennale US Pavilion and Antimodular Research.">
+  <meta name="author" content="Tristan Blackmore">
   <link rel="canonical" href="https://tristanblackmore.com/">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/style.css">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Tristan Blackmore">
   <meta property="og:title" content="Tristan Blackmore">
-  <meta property="og:description" content="Architectural designer based in London. Projects, research and contact.">
+  <meta property="og:description" content="Architectural designer, writer and graphic designer based in London.">
   <meta property="og:url" content="https://tristanblackmore.com/">
+  <meta property="og:image" content="https://tristanblackmore.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TB monogram">
   <meta property="og:locale" content="en_GB">
+  <meta property="profile:first_name" content="Tristan">
+  <meta property="profile:last_name" content="Blackmore">
   <meta name="twitter:card" content="summary">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Tristan Blackmore",
-    "url": "https://tristanblackmore.com/",
-    "jobTitle": "Architectural Designer",
-    "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "University of Michigan" },
-      { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/tristanblackmore/"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://tristanblackmore.com/#person",
+        "name": "Tristan Blackmore",
+        "url": "https://tristanblackmore.com/",
+        "image": "https://tristanblackmore.com/icon-512.png",
+        "jobTitle": "Architectural Designer",
+        "description": "London-based architectural designer, writer and graphic designer working between architecture, publishing and archival image practice.",
+        "homeLocation": { "@type": "Place", "name": "London, United Kingdom" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley", "sameAs": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley" },
+          { "@type": "CollegeOrUniversity", "name": "University of Michigan", "sameAs": "https://en.wikipedia.org/wiki/University_of_Michigan" }
+        ],
+        "hasCredential": [
+          { "@type": "EducationalOccupationalCredential", "name": "Master of Architecture", "credentialCategory": "degree", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" } },
+          { "@type": "EducationalOccupationalCredential", "name": "Bachelor of Science in Architecture", "credentialCategory": "degree", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "University of Michigan" } }
+        ],
+        "award": [
+          "Branner Fellowship, UC Berkeley",
+          "Chester Miller Fellowship, UC Berkeley"
+        ],
+        "knowsAbout": ["Architecture", "Urbanism", "Landscape", "Architectural writing", "Graphic design", "Editorial design", "Image archives"],
+        "sameAs": [
+          "https://www.instagram.com/tristanblackmore/",
+          "https://github.com/tristanblackmore"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tristanblackmore.com/#website",
+        "url": "https://tristanblackmore.com/",
+        "name": "Tristan Blackmore",
+        "publisher": { "@id": "https://tristanblackmore.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://tristanblackmore.com/",
+        "mainEntity": { "@id": "https://tristanblackmore.com/#person" }
+      }
     ]
   }
   </script>
@@ -45,8 +84,12 @@
   </header>
 
   <main>
-    <p>2016&nbsp;&nbsp;&nbsp;University of Michigan (B.S.Arch)</p>
-    <p>2018&nbsp;&nbsp;&nbsp;UC Berkeley (M.Arch)</p>
+    <section aria-label="Biography" class="bio">
+      <p>Tristan Blackmore is an architectural designer, writer and graphic designer based in London. His work moves between architecture, publishing and archival image practice, drawing on mythology, ecology and the phenomenology of place.</p>
+      <p>His writing has appeared in AArchitecture (Architectural Association), Pidgin (Princeton University School of Architecture) and Litmus. His graphic work has been published and exhibited with The Architectural Review and the US Pavilion at the 2016 Venice Architecture Biennale, and he has designed for Antimodular Research, the studio of artist Rafael Lozano-Hemmer.</p>
+      <p>He edits Humanize Zine, a visual zine that gathers art, poetry and artifacts from across forty thousand years around a single theme per issue, and maintains the Image Resource Index, an archive of more than 700 images.</p>
+      <p>Tristan holds a B.S. in Architecture from the University of Michigan and an M.Arch from UC Berkeley, where he received the Branner Fellowship for international travel and research and the Chester Miller Fellowship for thesis research.</p>
+    </section>
 
     <hr>
 
@@ -60,11 +103,19 @@
     <section aria-labelledby="projects">
       <h2 id="projects">Projects</h2>
       <ul class="links">
-        <li><a href="https://www.instagram.com/tristanblackmore/" rel="noopener">tristan blackmore</a></li>
+        <li><a href="https://www.instagram.com/tristanblackmore/" rel="noopener me">tristan blackmore</a></li>
         <li><a href="https://www.instagram.com/humanizezine/" rel="noopener">humanize zine</a></li>
         <li><a href="/imageresourceindex.html">image resource index</a></li>
         <li><a href="/tantamounttoamythology.html">tantamount to a mythology</a></li>
       </ul>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="publications">
+      <h2 id="publications">Selected publications and exhibitions</h2>
+      <p>Writing&nbsp;&nbsp;&nbsp;AArchitecture (Architectural Association), Pidgin (Princeton University), Litmus</p>
+      <p>Graphics&nbsp;&nbsp;&nbsp;The Architectural Review, Venice Architecture Biennale US Pavilion (2016), Antimodular Research</p>
     </section>
 
     <hr>

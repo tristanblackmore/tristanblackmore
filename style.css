@@ -61,6 +61,11 @@ ul.links {
   list-style: none;
 }
 
+/* Bio paragraphs get a little more air than list lines */
+.bio p {
+  margin: 0 0 0.9em;
+}
+
 ul.links li {
   margin: 0.3em 0;
 }
