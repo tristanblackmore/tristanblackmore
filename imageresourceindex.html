@@ -1,46 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Image Resource Index</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://res.cloudinary.com; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Image Resource Index — Tristan Blackmore</title>
+  <meta name="description" content="Image Resource Index: an archive of 719 images collected by Tristan Blackmore, shown one at random.">
+  <link rel="canonical" href="https://tristanblackmore.com/imageresourceindex.html">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://res.cloudinary.com">
+  <link rel="stylesheet" href="/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tristan Blackmore">
+  <meta property="og:title" content="Image Resource Index — Tristan Blackmore">
+  <meta property="og:description" content="An archive of 719 images, shown one at random.">
+  <meta property="og:url" content="https://tristanblackmore.com/imageresourceindex.html">
+  <meta name="twitter:card" content="summary">
+
+  <script src="/main.js" defer></script>
+  <script src="/gallery.js" defer></script>
 </head>
 <body>
+  <header>
+    <p><a href="/" class="site-title">Tristan Blackmore</a></p>
+  </header>
 
-<h1 class="title-link-container">
-  <a href="/" class="title-link" aria-label="Go to main page">Tristan Blackmore</a>
-</h1>
-
-  <div class="gallery-container">
-    <img id="gallery-image" src="" alt="Gallery Image" />
-  </div>
-
-  <script>
-    const imageCount = 719;
-    const cloudName = 'dec78b2ft';
-    const galleryImage = document.getElementById('gallery-image');
-
-    const preselectedImage = localStorage.getItem('imageResourceIndexImage');
-
-    function getRandomImage(currentSrc) {
-      let newIndex, newUrl;
-      do {
-        newIndex = Math.floor(Math.random() * imageCount) + 1;
-        newUrl = `https://res.cloudinary.com/${cloudName}/image/upload/image-${newIndex}.jpg`;
-      } while (newUrl === currentSrc);
-      return newUrl;
-    }
-
-    galleryImage.src = preselectedImage
-      ? `https://res.cloudinary.com/${cloudName}/image/upload/${preselectedImage}`
-      : getRandomImage(null);
-
-    galleryImage.addEventListener('click', () => {
-      const currentSrc = galleryImage.getAttribute('src');
-      galleryImage.setAttribute('src', getRandomImage(currentSrc));
-    });
-  </script>
-
+  <main>
+    <h1 class="visually-hidden">Image Resource Index</h1>
+    <div class="gallery">
+      <button type="button" id="gallery-button" class="gallery-button" aria-label="Show another image" title="Click for another image">
+        <img id="gallery-image" class="gallery-image" alt="" decoding="async">
+      </button>
+      <p id="gallery-status" class="visually-hidden" aria-live="polite"></p>
+    </div>
+  </main>
 </body>
 </html>
