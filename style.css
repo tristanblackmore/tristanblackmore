@@ -1,18 +1,18 @@
-/* Newsreader, self-hosted (SIL Open Font License, see /fonts/OFL.txt) */
+/* Fraunces, self-hosted (SIL Open Font License, see /fonts/OFL.txt) */
 @font-face {
-  font-family: "Newsreader";
+  font-family: "Fraunces";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/newsreader-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/fraunces-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Newsreader";
+  font-family: "Fraunces";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/newsreader-latin-400-italic.woff2") format("woff2");
+  src: url("/fonts/fraunces-latin-400-italic.woff2") format("woff2");
 }
 
 /* tristanblackmore.com
@@ -29,9 +29,9 @@
   --link-pad-x: 0.4em;
   --radius: 0;
   --fade: 0.4s;
-  --font: "Newsreader", Georgia, "Times New Roman", serif;
-  /* Type grows gently with the window: 17px on laptops, ~21px on large monitors */
-  --size: clamp(1.0625rem, 0.6rem + 0.55vw, 1.35rem);
+  --font: "Fraunces", Georgia, "Times New Roman", serif;
+  /* Type grows gently with the window: 16px on laptops, ~19px on large monitors */
+  --size: clamp(1rem, 0.57rem + 0.52vw, 1.28rem);
   --edge: clamp(16px, 1.6vw, 36px);   /* page margin */
   --gap: clamp(16px, 2.2vw, 48px);    /* column gap */
   color-scheme: light;
@@ -93,7 +93,7 @@ p:last-child {
 /* Site name, on every page: three times the body size */
 .site-header h1,
 .site-header p {
-  font-size: 3em;
+  font-size: min(3em, 8.4vw);   /* shrinks on phones so the name stays on one line */
   line-height: 1.1;
   margin: 0;
 }
@@ -191,7 +191,7 @@ ul.links li {
 }
 
 /* Wide screens: five columns. Home: bio in 1–2, column 3 left empty
-   to separate the bio from the links, links in 4 and 5.
+   to separate the bio from the links, Projects + Research in 4, Contact in 5.
    Subpages: title in column 1, content from column 2. */
 @media (min-width: 1100px) {
   .grid {
@@ -203,7 +203,7 @@ ul.links li {
   .col-links {
     grid-column: 4 / span 1;
   }
-  .col-research {
+  .col-contact {
     grid-column: 5 / span 1;
   }
   /* Subpages follow the home page: description zone in 1–2,
@@ -237,6 +237,25 @@ ol.issues li {
   scroll-margin-top: 1em;
 }
 
+/* Tablet and up: date + title on the left, description on the right.
+   The list spans two page columns and uses the page gap, so on wide
+   screens the description lands exactly in column 5. */
+@media (min-width: 700px) {
+  ol.issues li {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+  ol.issues .issue-head {
+    grid-column: 1;
+  }
+  ol.issues .issue-desc {
+    grid-column: 2;
+    padding-top: 0.15em;
+  }
+}
+
 ol.issues li:last-child {
   margin-bottom: 0;
 }
@@ -245,7 +264,7 @@ ol.issues li:last-child {
 .issue-meta {
   display: flex;
   gap: 1.1em;
-  margin: 0 0 0.5em;
+  margin: 0 0 0.35em;
   font-size: 0.72em;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -258,6 +277,11 @@ ol.issues li:last-child {
   font-size: 1.45em;
   line-height: 1.2;
   margin: 0 0 0.35em;
+}
+
+.issue-title .issue-no {
+  color: var(--color-brand);
+  margin-right: 0.3em;
 }
 
 .issue-desc {
