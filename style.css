@@ -1,18 +1,18 @@
-/* EB Garamond, self-hosted (SIL Open Font License, see /fonts/OFL.txt) */
+/* Newsreader, self-hosted (SIL Open Font License, see /fonts/OFL.txt) */
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Newsreader";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+  src: url("/fonts/newsreader-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Newsreader";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+  src: url("/fonts/newsreader-latin-400-italic.woff2") format("woff2");
 }
 
 /* tristanblackmore.com
@@ -27,9 +27,9 @@
   --link-pad-x: 0.4em;
   --radius: 2px;
   --fade: 0.4s;
-  --font: "EB Garamond", Garamond, "Times New Roman", serif;
-  /* Type grows gently with the window: 18px on laptops, ~22px on large monitors */
-  --size: clamp(1.125rem, 0.65rem + 0.6vw, 1.45rem);
+  --font: "Newsreader", Georgia, "Times New Roman", serif;
+  /* Type grows gently with the window: 17px on laptops, ~21px on large monitors */
+  --size: clamp(1.0625rem, 0.6rem + 0.55vw, 1.35rem);
   --edge: clamp(16px, 1.6vw, 36px);   /* page margin */
   --gap: clamp(16px, 2.2vw, 48px);    /* column gap */
   color-scheme: light;
@@ -84,9 +84,16 @@ p:last-child {
   justify-content: space-between;
   align-items: baseline;
   gap: var(--gap);
-  padding: 0.9em 0 0.5em;
-  border-bottom: 1px solid var(--color-text);
-  margin-bottom: clamp(1.5em, 3vw, 3em);
+  padding: clamp(0.6em, 1.4vw, 1.2em) 0 0;
+  margin-bottom: clamp(1.2em, 2.4vw, 2.2em);
+}
+
+/* Site name, on every page: twice the body size */
+.site-header h1,
+.site-header p {
+  font-size: 2em;
+  line-height: 1.15;
+  margin: 0;
 }
 
 .site-title {
@@ -169,14 +176,21 @@ ul.links li {
   }
 }
 
-/* Wide screens: four columns */
+/* Wide screens: five columns. Home: bio in 1–2, column 3 left empty
+   to separate the bio from the links, links in 4 and 5.
+   Subpages: title in column 1, content from column 2. */
 @media (min-width: 1100px) {
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .bio {
     grid-column: 1 / span 2;
-    max-width: 46em;
+  }
+  .col-links {
+    grid-column: 4 / span 1;
+  }
+  .col-research {
+    grid-column: 5 / span 1;
   }
   .page-title {
     grid-column: 1 / span 1;
@@ -186,7 +200,7 @@ ul.links li {
     max-width: 46em;
   }
   .page-wide {
-    grid-column: 2 / span 3;
+    grid-column: 2 / -1;
   }
 }
 
@@ -239,6 +253,15 @@ ol.issues .issue-desc {
   ol.issues li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     column-gap: var(--gap);
+  }
+}
+
+@media (min-width: 1100px) {
+  ol.issues li {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  ol.issues .issue-desc {
+    grid-column: 2 / -1;
   }
 }
 
