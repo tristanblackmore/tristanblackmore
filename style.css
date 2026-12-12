@@ -24,6 +24,8 @@
   --color-bg: #fff;
   --color-rule: #ccc;
   --color-muted: #666;
+  --color-brand: #e2282c;   /* TB monogram red */
+  --color-brand-dark: #b81c20;
   --link-pad-x: 0.4em;
   --radius: 2px;
   --fade: 0.4s;
@@ -85,7 +87,7 @@ p:last-child {
   align-items: baseline;
   gap: var(--gap);
   padding: clamp(0.6em, 1.4vw, 1.2em) 0 0;
-  margin-bottom: clamp(1.2em, 2.4vw, 2.2em);
+  margin-bottom: clamp(2.6em, 5.5vw, 5.5em);
 }
 
 /* Site name, on every page: twice the body size */
@@ -96,8 +98,20 @@ p:last-child {
   margin: 0;
 }
 
+/* Site name in brand red; the subpage version links home and simply darkens on hover */
+.site-header h1,
+.site-title {
+  color: var(--color-brand);
+}
+
 .site-title {
   text-decoration: none;
+}
+
+a.site-title:hover,
+a.site-title:focus-visible {
+  color: var(--color-brand-dark);
+  background: none;
 }
 
 /* ---------- Links ---------- */
