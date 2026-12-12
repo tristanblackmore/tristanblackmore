@@ -205,7 +205,9 @@ ul.links li {
 }
 
 .page-title h1 {
-  margin-bottom: 0.9em;
+  font-size: 1.45em;
+  line-height: 1.2;
+  margin-bottom: 0.7em;
 }
 
 /* ---------- Humanize Zine issue index ---------- */
@@ -217,49 +219,36 @@ ol.issues {
 }
 
 ol.issues li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 0.3em;
-  padding: 0.9em 0;
-  border-top: 1px solid var(--color-rule);
+  margin: 0 0 2.6em;
   scroll-margin-top: 1em;
 }
 
-ol.issues li:first-child {
-  border-top: 0;
-  padding-top: 0;
+ol.issues li:last-child {
+  margin-bottom: 0;
 }
 
-ol.issues h2 {
+/* Issue number and date: small caps, muted */
+.issue-meta {
   display: flex;
-  flex-direction: column;
-}
-
-ol.issues time,
-ol.issues .issue-no {
+  gap: 1.1em;
+  margin: 0 0 0.5em;
+  font-size: 0.72em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--color-muted);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-ol.issues .issue-no {
-  margin-right: 0.35em;
+/* Theme title: a step up from body text */
+.issue-title {
+  font-size: 1.45em;
+  line-height: 1.2;
+  margin: 0 0 0.35em;
 }
 
-ol.issues .issue-desc {
+.issue-desc {
   margin: 0;
-  max-width: 46em;
-}
-
-@media (min-width: 700px) {
-  ol.issues li {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: var(--gap);
-  }
-}
-
-@media (min-width: 1100px) {
-  ol.issues li {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  max-width: 40em;
 }
 
 /* ---------- Image Resource Index ---------- */

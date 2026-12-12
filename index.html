@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261212e">
+  <link rel="stylesheet" href="/style.css?v=20261212f">
 
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Tristan Blackmore">
@@ -32,54 +32,164 @@
   <meta name="twitter:card" content="summary">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://tristanblackmore.com/#person",
-        "name": "Tristan Blackmore",
-        "url": "https://tristanblackmore.com/",
-        "image": "https://tristanblackmore.com/icon-512.png",
-        "jobTitle": "Architectural Designer",
-        "birthPlace": { "@type": "Place", "name": "Berkeley, California, United States" },
-        "description": "London-based architectural designer, artist and writer working between architecture, publishing and archival image practice.",
-        "homeLocation": { "@type": "Place", "name": "London, United Kingdom" },
-        "alumniOf": [
-          { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley", "sameAs": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley" },
-          { "@type": "CollegeOrUniversity", "name": "University of Michigan", "sameAs": "https://en.wikipedia.org/wiki/University_of_Michigan" }
-        ],
-        "hasCredential": [
-          { "@type": "EducationalOccupationalCredential", "name": "Master of Architecture", "credentialCategory": "degree", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" } },
-          { "@type": "EducationalOccupationalCredential", "name": "Bachelor of Science in Architecture", "credentialCategory": "degree", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "University of Michigan" } }
-        ],
-        "award": [
-          "Branner Fellowship, UC Berkeley",
-          "Chester Miller Fellowship, UC Berkeley"
-        ],
-        "knowsLanguage": "en",
-        "knowsAbout": ["Architecture", "Urbanism", "Landscape", "Architectural writing", "Graphic design", "Editorial design", "Image archives"],
-        "sameAs": [
-          "https://www.instagram.com/tristanblackmore/",
-          "https://github.com/tristanblackmore"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://tristanblackmore.com/#person",
+      "name": "Tristan Blackmore",
+      "url": "https://tristanblackmore.com/",
+      "image": "https://tristanblackmore.com/icon-512.png",
+      "jobTitle": "Architectural Designer",
+      "birthPlace": {
+        "@type": "Place",
+        "name": "Berkeley, California, United States"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://tristanblackmore.com/#website",
-        "url": "https://tristanblackmore.com/",
-        "name": "Tristan Blackmore",
-        "publisher": { "@id": "https://tristanblackmore.com/#person" }
+      "description": "London-based architectural designer, artist and writer. Writing in AArchitecture (Architectural Association), Pidgin (Princeton University School of Architecture) and Litmus; work contributed to The Architectural Review, the US Pavilion at the 2016 Venice Architecture Biennale and Antimodular Research. Editor of Humanize Zine.",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "London, United Kingdom"
       },
-      {
-        "@type": "ProfilePage",
-        "url": "https://tristanblackmore.com/",
-        "mainEntity": { "@id": "https://tristanblackmore.com/#person" }
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of California, Berkeley",
+          "sameAs": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Michigan",
+          "sameAs": "https://en.wikipedia.org/wiki/University_of_Michigan"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Master of Architecture",
+          "credentialCategory": "degree",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of California, Berkeley"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Bachelor of Science in Architecture",
+          "credentialCategory": "degree",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Michigan"
+          }
+        }
+      ],
+      "award": [
+        "Branner Fellowship, UC Berkeley",
+        "Chester Miller Fellowship, UC Berkeley"
+      ],
+      "knowsLanguage": "en",
+      "knowsAbout": [
+        "Architecture",
+        "Urbanism",
+        "Landscape",
+        "Architectural writing",
+        "Graphic design",
+        "Editorial design",
+        "Image archives"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/tristanblackmore/",
+        "https://github.com/tristanblackmore"
+      ],
+      "subjectOf": [
+        {
+          "@id": "https://tristanblackmore.com/#pidgin-20"
+        },
+        {
+          "@id": "https://tristanblackmore.com/#aarchitecture-50"
+        },
+        {
+          "@id": "https://tristanblackmore.com/#litmus"
+        },
+        {
+          "@id": "https://tristanblackmore.com/humanize-zine#zine"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tristanblackmore.com/#website",
+      "url": "https://tristanblackmore.com/",
+      "name": "Tristan Blackmore",
+      "publisher": {
+        "@id": "https://tristanblackmore.com/#person"
       }
-    ]
-  }
+    },
+    {
+      "@type": "ProfilePage",
+      "url": "https://tristanblackmore.com/",
+      "mainEntity": {
+        "@id": "https://tristanblackmore.com/#person"
+      }
+    },
+    {
+      "@type": "PublicationIssue",
+      "@id": "https://tristanblackmore.com/#pidgin-20",
+      "name": "Pidgin 20: Ageism",
+      "issueNumber": "20",
+      "datePublished": "2015",
+      "url": "https://www.pidgin.press/shop/p/do-chua-wpjah-ae7fd",
+      "contributor": {
+        "@id": "https://tristanblackmore.com/#person"
+      },
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Pidgin",
+        "publisher": {
+          "@type": "CollegeOrUniversity",
+          "name": "Princeton University School of Architecture"
+        }
+      }
+    },
+    {
+      "@type": "PublicationIssue",
+      "@id": "https://tristanblackmore.com/#aarchitecture-50",
+      "name": "AArchitecture 50",
+      "issueNumber": "50",
+      "url": "https://issuu.com/aaschool/docs/aarchitecture_50",
+      "contributor": {
+        "@id": "https://tristanblackmore.com/#person"
+      },
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "AArchitecture",
+        "publisher": {
+          "@type": "EducationalOrganization",
+          "name": "Architectural Association School of Architecture"
+        }
+      }
+    },
+    {
+      "@type": "PublicationIssue",
+      "@id": "https://tristanblackmore.com/#litmus",
+      "name": "Litmus",
+      "url": "https://www.litmuspublishing.co.uk/Shop/2054-8915-5",
+      "contributor": {
+        "@id": "https://tristanblackmore.com/#person"
+      },
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Litmus",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Litmus Publishing"
+        }
+      }
+    }
+  ]
+}
   </script>
-  <script src="/main.js?v=20261212e" defer></script>
+  <script src="/main.js?v=20261212f" defer></script>
 </head>
 <body class="home">
   <header class="site-header">
@@ -103,9 +213,9 @@
       <section class="block" aria-labelledby="projects">
         <h2 id="projects">Projects</h2>
         <ul class="links">
-          <li><a href="/humanizezine.html">Humanize Zine</a></li>
-          <li><a href="/imageresourceindex.html">Image Resource Index</a></li>
-          <li><a href="/tantamounttoamythology.html">Tantamount to a Mythology</a></li>
+          <li><a href="/humanize-zine">Humanize Zine</a></li>
+          <li><a href="/image-resource-index">Image Resource Index</a></li>
+          <li><a href="/tantamount-to-a-mythology">Tantamount to a Mythology</a></li>
         </ul>
       </section>
     </div>
