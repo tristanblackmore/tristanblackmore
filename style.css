@@ -192,15 +192,15 @@ ul.links li {
   .col-research {
     grid-column: 5 / span 1;
   }
+  /* Subpages follow the home page: description zone in 1–2,
+     column 3 empty, content zone in 4–5 */
   .page-title {
-    grid-column: 1 / span 1;
+    grid-column: 1 / span 2;
+    max-width: 30em;
   }
-  .page-body {
-    grid-column: 2 / span 2;
-    max-width: 46em;
-  }
+  .page-body,
   .page-wide {
-    grid-column: 2 / -1;
+    grid-column: 4 / span 2;
   }
 }
 
@@ -258,10 +258,7 @@ ol.issues .issue-desc {
 
 @media (min-width: 1100px) {
   ol.issues li {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  ol.issues .issue-desc {
-    grid-column: 2 / -1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
