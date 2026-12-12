@@ -248,10 +248,8 @@ ol.issues li {
   scroll-margin-top: 1em;
 }
 
-/* Tablet and up: date + title on the left, description on the right.
-   The list spans two page columns and uses the page gap, so on wide
-   screens the description lands exactly in column 5. */
-@media (min-width: 700px) {
+/* Tablets: date + title on the left, description on the right */
+@media (min-width: 700px) and (max-width: 1099px) {
   ol.issues li {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -299,6 +297,71 @@ ol.issues li:last-child {
 .issue-desc {
   margin: 0;
   max-width: 40em;
+}
+
+/* Wide screens: titles only in column 4; the hovered issue's date and
+   description appear in column 5 (filled in by zine.js) */
+.issue-panel {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .issues-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+
+  ol.issues li {
+    margin: 0 0 0.35em;
+  }
+
+  ol.issues li .issue-meta,
+  ol.issues li .issue-desc {
+    display: none;
+  }
+
+  ol.issues .issue-title {
+    font-size: 1.3em;
+    margin: 0;
+    color: var(--color-muted);
+    cursor: default;
+    transition: color 0.2s ease;
+  }
+
+  ol.issues .issue-title .issue-no {
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+
+  ol.issues .issue-title:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  ol.issues li.is-active .issue-title {
+    color: var(--color-text);
+  }
+
+  ol.issues li.is-active .issue-title .issue-no {
+    color: var(--color-brand);
+  }
+
+  .issue-panel {
+    display: block;
+    position: sticky;
+    top: 2em;
+    padding-top: 0.3em;
+  }
+
+  .issue-panel .issue-meta {
+    display: flex;
+  }
+
+  .issue-panel .issue-desc {
+    max-width: none;
+  }
 }
 
 /* ---------- Image Resource Index ---------- */
