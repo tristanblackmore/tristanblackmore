@@ -27,7 +27,7 @@
   --color-brand: #e2282c;   /* TB monogram red */
   --color-brand-dark: #b81c20;
   --link-pad-x: 0.4em;
-  --radius: 2px;
+  --radius: 0;
   --fade: 0.4s;
   --font: "Newsreader", Georgia, "Times New Roman", serif;
   /* Type grows gently with the window: 17px on laptops, ~21px on large monitors */
@@ -90,11 +90,11 @@ p:last-child {
   margin-bottom: clamp(2.6em, 5.5vw, 5.5em);
 }
 
-/* Site name, on every page: twice the body size */
+/* Site name, on every page: three times the body size */
 .site-header h1,
 .site-header p {
-  font-size: 2em;
-  line-height: 1.15;
+  font-size: 3em;
+  line-height: 1.1;
   margin: 0;
 }
 
