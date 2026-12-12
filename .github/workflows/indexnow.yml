@@ -1,0 +1,33 @@
+# After each update to the site, tell Bing (and other IndexNow search engines)
+# which pages changed, so they re-crawl straight away.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Submit pages to IndexNow
+        run: |
+          curl -sS -o /dev/null -w "IndexNow response: %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @- <<'JSON'
+          {
+            "host": "tristanblackmore.com",
+            "key": "c86b9f67758128ac1f966915f2f39a9d",
+            "keyLocation": "https://tristanblackmore.com/c86b9f67758128ac1f966915f2f39a9d.txt",
+            "urlList": [
+              "https://tristanblackmore.com/",
+              "https://tristanblackmore.com/humanize-zine",
+              "https://tristanblackmore.com/image-resource-index",
+              "https://tristanblackmore.com/tantamount-to-a-mythology"
+            ]
+          }
+          JSON
