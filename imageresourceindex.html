@@ -27,18 +27,22 @@
   <script src="/gallery.js" defer></script>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <p><a href="/" class="site-title">Tristan Blackmore</a></p>
   </header>
 
-  <main>
-    <h1 class="visually-hidden">Image Resource Index</h1>
-    <div class="gallery">
-      <button type="button" id="gallery-button" class="gallery-button" aria-label="Show another image" title="Click for another image">
+  <main class="grid">
+    <div class="page-title">
+      <h1>Image Resource Index</h1>
+      <p class="muted">Click, swipe or use the arrow keys for another image.</p>
+    </div>
+
+    <figure class="gallery page-wide">
+      <button type="button" id="gallery-button" class="gallery-button" aria-label="Show another image">
         <img id="gallery-image" class="gallery-image" alt="" decoding="async">
       </button>
       <p id="gallery-status" class="visually-hidden" aria-live="polite"></p>
-    </div>
+    </figure>
   </main>
 </body>
 </html>

@@ -1,16 +1,20 @@
-/* tristanblackmore.com */
+/* tristanblackmore.com
+   Full-width layout on a shared grid:
+   4 columns on wide screens, 2 on tablets, 1 on phones. */
 
 :root {
   --color-text: #000;
   --color-bg: #fff;
   --color-rule: #ccc;
-  --color-muted: #555;
+  --color-muted: #666;
   --link-pad-x: 0.4em;
   --radius: 2px;
   --fade: 0.4s;
-  --measure: 600px;
   --font: Helvetica, Arial, sans-serif;
-  --size: clamp(1rem, 1.125vw + 0.5rem, 1.125rem);
+  /* Type grows gently with the window: 16px on laptops, ~19px on large monitors */
+  --size: clamp(1rem, 0.55rem + 0.55vw, 1.3rem);
+  --edge: clamp(16px, 1.6vw, 36px);   /* page margin */
+  --gap: clamp(16px, 2.2vw, 48px);    /* column gap */
   color-scheme: light;
 }
 
@@ -20,57 +24,59 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
+  margin: 0;
+  padding: 0 var(--edge) calc(var(--edge) * 2);
   font-family: var(--font);
   font-size: var(--size);
   font-weight: normal;
   line-height: 1.5;
-  max-width: var(--measure);
-  margin: 40px auto;
-  padding: 0 20px;
   background: var(--color-bg);
   color: var(--color-text);
-  -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
 }
 
-/* Headings are set exactly like body text — hierarchy comes from structure, not size */
 h1,
 h2 {
   font: inherit;
-  margin: 0.4em 0;
-}
-
-header > * {
-  margin: 0 0 1rem;
+  margin: 0;
 }
 
 p {
-  margin: 0.4em 0;
-}
-
-hr {
-  border: none;
-  border-top: 1px solid var(--color-rule);
-  margin: 1em 0;
-}
-
-ul.links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Bio paragraphs get a little more air than list lines */
-.bio p {
   margin: 0 0 0.9em;
 }
 
-ul.links li {
-  margin: 0.3em 0;
+p:last-child {
+  margin-bottom: 0;
 }
 
-/* Links: the hover background extends past the text, but the negative margin
+.muted {
+  color: var(--color-muted);
+}
+
+/* ---------- Site header: full-width bar on every page ---------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--gap);
+  padding: 0.9em 0 0.5em;
+  border-bottom: 1px solid var(--color-text);
+  margin-bottom: clamp(1.5em, 3vw, 3em);
+}
+
+.site-title {
+  text-decoration: none;
+}
+
+/* ---------- Links ---------- */
+
+/* The hover background extends past the text, but the negative margin
    keeps link text aligned with the plain text around it */
 a {
   color: var(--color-text);
@@ -87,47 +93,89 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Site title: plain text on the home page, a quiet link everywhere else */
-.site-title {
-  text-decoration: none;
+ul.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Home page: bio left, links right on wide screens; single column on phones */
-body.home {
-  max-width: 1080px;
+ul.links li {
+  margin: 0 0 0.3em;
 }
 
-.layout {
-  display: block;
+.block h2 {
+  margin-bottom: 0.4em;
 }
 
-.col-links {
-  margin-top: 1em;
-  padding-top: 1em;
-  border-top: 1px solid var(--color-rule);
+.block + .block {
+  margin-top: 1.8em;
 }
 
-@media (min-width: 860px) {
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    column-gap: 4rem;
-    align-items: start;
+/* ---------- Grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gap);
+  row-gap: 1.8em;
+  align-items: start;
+}
+
+/* Phones: one column, sections separated by rules */
+@media (max-width: 699px) {
+  .grid {
+    row-gap: 1.2em;
   }
-
-  .col-links {
-    margin-top: 0;
-    padding-top: 0;
+  .grid > * + * {
+    border-top: 1px solid var(--color-rule);
+    padding-top: 1.2em;
+  }
+  .grid > .page-title + * {
     border-top: 0;
-  }
-
-  /* Links column starts level with the name, not the bio */
-  .col-links > section:first-child h2 {
-    margin-top: 0;
+    padding-top: 0;
   }
 }
 
-/* Humanize Zine issue list: date column, then title; descriptions sit under the title */
+/* Tablets: two columns */
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bio,
+  .page-title,
+  .page-body,
+  .page-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Wide screens: four columns */
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bio {
+    grid-column: 1 / span 2;
+    max-width: 46em;
+  }
+  .page-title {
+    grid-column: 1 / span 1;
+  }
+  .page-body {
+    grid-column: 2 / span 2;
+    max-width: 46em;
+  }
+  .page-wide {
+    grid-column: 2 / span 3;
+  }
+}
+
+.page-title h1 {
+  margin-bottom: 0.9em;
+}
+
+/* ---------- Humanize Zine issue index ---------- */
+
 ol.issues {
   margin: 0;
   padding: 0;
@@ -135,14 +183,22 @@ ol.issues {
 }
 
 ol.issues li {
-  margin: 0 0 1.4em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.3em;
+  padding: 0.9em 0;
+  border-top: 1px solid var(--color-rule);
+  scroll-margin-top: 1em;
+}
+
+ol.issues li:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
 ol.issues h2 {
-  display: grid;
-  grid-template-columns: 8.5em 1fr;
-  column-gap: 1em;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 ol.issues time,
@@ -154,37 +210,34 @@ ol.issues .issue-no {
   margin-right: 0.35em;
 }
 
-ol.issues li {
-  scroll-margin-top: 1em;
-}
-
 ol.issues .issue-desc {
-  margin: 0.2em 0 0 9.5em;
+  margin: 0;
+  max-width: 46em;
 }
 
-@media (max-width: 520px) {
-  ol.issues h2 {
-    grid-template-columns: 1fr;
-  }
-  ol.issues .issue-desc {
-    margin-left: 0;
+@media (min-width: 700px) {
+  ol.issues li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--gap);
   }
 }
 
-/* Gallery */
+/* ---------- Image Resource Index ---------- */
+
 .gallery {
-  margin: 0 0 2rem;
+  margin: 0;
 }
 
 .gallery-button {
   display: block;
-  width: 100%;
   padding: 0;
   margin: 0;
   border: 0;
   background: none;
   cursor: pointer;
   border-radius: var(--radius);
+  touch-action: pan-y;
+  max-width: 100%;
 }
 
 .gallery-button:focus-visible {
@@ -194,11 +247,17 @@ ol.issues .issue-desc {
 
 .gallery-image {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  max-height: calc(100svh - 9rem);
   border-radius: var(--radius);
   user-select: none;
+  -webkit-user-drag: none;
 }
+
+/* ---------- Utilities ---------- */
 
 .visually-hidden {
   position: absolute;
@@ -212,8 +271,24 @@ ol.issues .issue-desc {
   border: 0;
 }
 
+/* ---------- Page transitions: a short cross-fade between pages ---------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+  animation-timing-function: ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   a {
     transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
