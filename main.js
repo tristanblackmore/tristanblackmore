@@ -7,15 +7,15 @@
   'use strict';
 
   var palette = [
-    '#e21963'  // dark pink,
-    '#e41956'  // raspberry,
-    '#e51949'  // pink-red,
-    '#e32041'  // crimson,
-    '#e42235'  // scarlet,
-    '#e42329'  // brand red,
-    '#e3251f'  // red,
-    '#df2f1c'  // vermilion,
-    '#d93a1b'  // blood orange,
+    '#e21963', // dark pink
+    '#e41956', // raspberry
+    '#e51949', // pink-red
+    '#e32041', // crimson
+    '#e42235', // scarlet
+    '#e42329', // brand red
+    '#e3251f', // red
+    '#df2f1c', // vermilion
+    '#d93a1b', // blood orange
     '#d1451a'  // red-orange
   ];
   var last = palette.length - 1;
