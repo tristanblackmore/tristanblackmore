@@ -135,22 +135,31 @@ ol.issues {
 }
 
 ol.issues li {
-  margin: 0 0 0.6em;
+  margin: 0 0 1.4em;
 }
 
 ol.issues h2 {
   display: grid;
-  grid-template-columns: 10.5em 1fr;
+  grid-template-columns: 8.5em 1fr;
   column-gap: 1em;
   margin: 0;
 }
 
-ol.issues time {
+ol.issues time,
+ol.issues .issue-no {
   color: var(--color-muted);
 }
 
+ol.issues .issue-no {
+  margin-right: 0.35em;
+}
+
+ol.issues li {
+  scroll-margin-top: 1em;
+}
+
 ol.issues .issue-desc {
-  margin: 0.2em 0 0 11.5em;
+  margin: 0.2em 0 0 9.5em;
 }
 
 @media (max-width: 520px) {
