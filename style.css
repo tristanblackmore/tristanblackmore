@@ -1,3 +1,20 @@
+/* EB Garamond, self-hosted (SIL Open Font License, see /fonts/OFL.txt) */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+
 /* tristanblackmore.com
    Full-width layout on a shared grid:
    4 columns on wide screens, 2 on tablets, 1 on phones. */
@@ -10,9 +27,9 @@
   --link-pad-x: 0.4em;
   --radius: 2px;
   --fade: 0.4s;
-  --font: Helvetica, Arial, sans-serif;
-  /* Type grows gently with the window: 16px on laptops, ~19px on large monitors */
-  --size: clamp(1rem, 0.55rem + 0.55vw, 1.3rem);
+  --font: "EB Garamond", Garamond, "Times New Roman", serif;
+  /* Type grows gently with the window: 18px on laptops, ~22px on large monitors */
+  --size: clamp(1.125rem, 0.65rem + 0.6vw, 1.45rem);
   --edge: clamp(16px, 1.6vw, 36px);   /* page margin */
   --gap: clamp(16px, 2.2vw, 48px);    /* column gap */
   color-scheme: light;
@@ -38,6 +55,8 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
 }
 
 h1,
@@ -81,7 +100,8 @@ p:last-child {
 a {
   color: var(--color-text);
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
   padding: 0.2em var(--link-pad-x);
   margin: 0 calc(-1 * var(--link-pad-x));
   border-radius: var(--radius);

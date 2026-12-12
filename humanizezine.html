@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://res.cloudinary.com; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; img-src 'self' https://res.cloudinary.com; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Humanize Zine — Tristan Blackmore</title>
   <meta name="description" content="Humanize Zine, edited by Tristan Blackmore: a visual zine that gathers art, poetry and artifacts around a single theme per issue.">
@@ -12,7 +12,8 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=20261212c">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tristan Blackmore">
@@ -22,7 +23,7 @@
   <meta property="og:image" content="https://tristanblackmore.com/og-image.png">
   <meta name="twitter:card" content="summary">
 
-  <script src="/main.js" defer></script>
+  <script src="/main.js?v=20261212c" defer></script>
 </head>
 <body>
   <header class="site-header">
